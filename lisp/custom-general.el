@@ -597,6 +597,7 @@ narrowed to the line."
 (use-package dired-quick-sort
   :after dired
   :if (not (memq window-system '(w32)))
+  :init (setq dired-quick-sort-suppress-setup-warning t)
   :config (dired-quick-sort-setup))
 (use-package dired-git-info
   :after dired
