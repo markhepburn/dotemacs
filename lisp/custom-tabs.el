@@ -27,6 +27,12 @@
     (condition-case nil
         (consult-buffer)
       ((quit error) (tab-bar-close-tab))))
+  (defun tab-bar-magit (&optional dir cache)
+    (interactive)
+    (tab-bar-new-tab)
+    (condition-case nil
+        (magit-status (magit-read-repository) magit--refresh-cache)
+      ((quit error) (tab-bar-close-tab))))
   ;; tab-bar-history-mode is the same as winner-mode, but also respects per-tab history
   ;; (key bindings clobber next and previous-buffer, which I never use)
   :bind (("C-x <left>" . tab-bar-history-back)
@@ -42,7 +48,8 @@
               ("C-n" . tab-next)
               ("C-p" . tab-previous)
               ;; Override C-z b to use consult-buffer:
-	      ("b" . tab-bar-consult-buffer))
+	      ("b" . tab-bar-consult-buffer)
+              ("g" . tab-bar-magit))
   :bind-keymap ("C-z" . tab-prefix-map))
 
 (provide 'custom-tabs)
