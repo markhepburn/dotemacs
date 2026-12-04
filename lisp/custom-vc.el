@@ -97,44 +97,44 @@
                                             session-name-disable-regexp)))
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;;; smerge enhancements:
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-(use-package smerge-mode
-  :config
-  (transient-define-prefix mh/smerge-transient ()
-    "Resolve merge conflicts with smerge-mode."
+;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; ;;; smerge enhancements:
+;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; (use-package smerge-mode
+;;   :config
+;;   (transient-define-prefix mh/smerge-transient ()
+;;     "Resolve merge conflicts with smerge-mode."
 
-    [["Move"
-      ("n" "next" smerge-next :transient t)
-      ("p" "prev" smerge-prev :transient t)]
-     ["Keep"
-      ("b" "base" smerge-keep-base :transient t)
-      ("u" "upper" smerge-keep-upper :transient t)
-      ("l" "lower" smerge-keep-lower :transient t)
-      ("a" "all" smerge-keep-all :transient t)
-      ("RET" "current" smerge-keep-current :transient t)]
-     ["Diff"
-      ("<" "upper/base" smerge-diff-base-upper :transient t)
-      ("=" "upper/lower" smerge-diff-upper-lower :transient t)
-      (">" "base/lower" smerge-diff-base-lower :transient t)
-      ("R" "refine" smerge-refine :transient t)
-      ("E" "ediff" smerge-ediff :transient t)]
-     ["Other"
-      ("C" "combine" smerge-combine-with-next :transient t)
-      ("r" "resolve" smerge-resolve :transient t)
-      ("k" "kill current" smerge-kill-current :transient t)]]
-    ["Exit"
-     ("ZZ" "Save and bury buffer"
-      (lambda ()
-        (interactive)
-        (save-buffer)
-        (bury-buffer)))
-     ("q" "Cancel" transient-quit-one)])
+;;     [["Move"
+;;       ("n" "next" smerge-next :transient t)
+;;       ("p" "prev" smerge-prev :transient t)]
+;;      ["Keep"
+;;       ("b" "base" smerge-keep-base :transient t)
+;;       ("u" "upper" smerge-keep-upper :transient t)
+;;       ("l" "lower" smerge-keep-lower :transient t)
+;;       ("a" "all" smerge-keep-all :transient t)
+;;       ("RET" "current" smerge-keep-current :transient t)]
+;;      ["Diff"
+;;       ("<" "upper/base" smerge-diff-base-upper :transient t)
+;;       ("=" "upper/lower" smerge-diff-upper-lower :transient t)
+;;       (">" "base/lower" smerge-diff-base-lower :transient t)
+;;       ("R" "refine" smerge-refine :transient t)
+;;       ("E" "ediff" smerge-ediff :transient t)]
+;;      ["Other"
+;;       ("C" "combine" smerge-combine-with-next :transient t)
+;;       ("r" "resolve" smerge-resolve :transient t)
+;;       ("k" "kill current" smerge-kill-current :transient t)]]
+;;     ["Exit"
+;;      ("ZZ" "Save and bury buffer"
+;;       (lambda ()
+;;         (interactive)
+;;         (save-buffer)
+;;         (bury-buffer)))
+;;      ("q" "Cancel" transient-quit-one)])
 
-  :hook (magit-diff-visit-file . (lambda ()
-                                   (when smerge-mode
-                                     (mh/smerge-transient)))))
+;;   :hook (magit-diff-visit-file . (lambda ()
+;;                                    (when smerge-mode
+;;                                      (mh/smerge-transient)))))
 
 (provide 'custom-vc)
 
